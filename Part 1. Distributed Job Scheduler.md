@@ -1,4 +1,4 @@
-# Distributed Job Scheduler — Complete Learning Notes
+# Complete Learning Notes
 
 > [!abstract] What this note is about  
 > This note explains the Distributed Job Scheduler project from the ground up. Instead of memorising files and commands, we will follow one simple question:
