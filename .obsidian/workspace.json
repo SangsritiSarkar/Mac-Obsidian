@@ -193,7 +193,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 296.7578125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -209,6 +209,7 @@
   },
   "active": "c86275644595b49a",
   "lastOpenFiles": [
+    "hide-sync-icon.css",
     "Distributed Job Scheduler — Complete Learning Notes.md",
     "Part 1. Distributed Job Scheduler.md",
     "Welcome.md",
