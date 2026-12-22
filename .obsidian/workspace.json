@@ -94,7 +94,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "21754c60fa0a60c5",
@@ -170,6 +171,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "Part 1. Distributed Job Scheduler.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""

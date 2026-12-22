@@ -1200,9 +1200,171 @@ The Redis server runs inside that container, while our Node.js application conne
 
 A container is not a complete separate physical computer. It shares the host operating system's kernel while providing process and resource isolation.
 
-## 14.3 What is Docker Compose?
+## 14.3 What is a Docker Image?
 
-Docker Compose allows us to define and run multiple services using a configuration file.
+Before understanding Docker Compose, we need to understand one important concept: **Docker Image**.
+
+We already learned that a container is an isolated environment in which an application runs.
+
+But where does the application inside that container come from?
+
+For example, our project needs a Redis server. We could install Redis manually inside an environment, but Docker provides a simpler and more consistent approach.
+
+Docker uses an **image** as the blueprint for creating a container.
+
+### 14.3.1 What exactly is a Docker image?
+
+A Docker image is a packaged template containing the necessary files, software, and configuration required to run an application.
+
+Think of it like this:
+
+- **Docker Image** = Blueprint or recipe.
+    
+- **Docker Container** = Running instance created using that blueprint.
+    
+
+A blueprint describes what to build. The actual building is the result.
+
+Similarly, a Docker image describes the environment, and a container is created from that image to run the application.
+
+### 14.3.2 Image vs Container
+
+|Docker Image|Docker Container|
+|---|---|
+|A template used to create containers|A running or stopped instance created from an image|
+|Contains the packaged application environment|Runs the application process|
+|Does not run by itself|Runs when started|
+|Can be used to create multiple containers|Each container is a separate instance|
+
+For our project:
+
+- The Redis image provides the Redis software and its environment.
+    
+- Docker creates a container from that image.
+    
+- The Redis server runs inside that container.
+    
+- Our Node.js application connects to the Redis server.
+    
+
+### 14.3.3 Understanding the Redis image used in our project
+
+Open the `docker-compose.yml` file in our repository.
+
+Our Redis service uses:
+
+```
+image: redis:7-alpine
+```
+
+Let's break this down.
+
+|Part|Meaning|
+|---|---|
+|`image`|Docker Compose configuration property that specifies which image to use|
+|`redis`|Name of the Docker image|
+|`7`|Redis major version 7|
+|`alpine`|Uses an Alpine Linux-based image variant|
+
+#### What is Redis?
+
+Redis is the software that provides the in-memory data store used by our scheduler.
+
+It stores information such as:
+
+- Jobs waiting to be processed.
+    
+- Jobs currently being processed.
+    
+- Delayed jobs.
+    
+- Failed jobs in the Dead Letter Queue.
+    
+
+#### What is Alpine Linux?
+
+Alpine Linux is a lightweight Linux distribution.
+
+The `alpine` image variant is designed to have a relatively small footprint compared with many other image variants.
+
+This helps keep our development environment lightweight.
+
+**Important:** `redis:7-alpine` is the name of the image. It is not the name of the container.
+
+Our container is named:
+
+```
+container_name: task-scheduler-redis
+```
+
+So the distinction is:
+
+|Concept|Our project|
+|---|---|
+|Docker Image|`redis:7-alpine`|
+|Docker Container|`task-scheduler-redis`|
+|Application running inside|Redis server|
+
+### 14.3.4 How does Docker create our Redis container?
+
+Let's follow the process.
+
+<div style="border:2px solid #334155;border-radius:12px;padding:14px;background:#111827;color:#f9fafb;margin:12px 0;"> <div style="text-align:center;font-weight:800;font-size:16px;margin-bottom:12px;">How our Redis container is created</div> <div style="background:#1e293b;border:2px solid #64748b;border-radius:8px;padding:12px;text-align:center;"> <b>Step 1 — Docker Image</b> <div style="margin-top:5px;">redis:7-alpine</div> <div style="font-size:12px;color:#cbd5e1;">Redis software packaged into an image</div> </div> <div style="text-align:center;font-size:22px;margin:7px 0;">↓</div> <div style="background:#1e293b;border:2px solid #64748b;border-radius:8px;padding:12px;text-align:center;"> <b>Step 2 — Docker creates a container</b> <div style="margin-top:5px;">task-scheduler-redis</div> <div style="font-size:12px;color:#cbd5e1;">An isolated environment is created from the image</div> </div> <div style="text-align:center;font-size:22px;margin:7px 0;">↓</div> <div style="background:#064e3b;border:2px solid #10b981;border-radius:8px;padding:12px;text-align:center;"> <b>Step 3 — Redis server runs</b> <div style="margin-top:5px;">Redis listens on port 6379</div> <div style="font-size:12px;color:#d1fae5;">Our Node.js application can connect to it</div> </div> </div>
+
+### 14.3.5 What happens when we run Docker Compose?
+
+When we execute:
+
+```
+docker compose up -d
+```
+
+Docker Compose reads our `docker-compose.yml` configuration.
+
+If the required Redis image is not already available locally, Docker can download it from a container registry, such as Docker Hub.
+
+Then Docker uses that image to create and start the Redis container.
+
+The simplified process is:
+
+1. Docker Compose reads the configuration.
+    
+2. Docker checks whether the required image is available locally.
+    
+3. If necessary, Docker downloads the image.
+    
+4. Docker creates the container using the image.
+    
+5. Docker starts the Redis server inside the container.
+    
+6. Our Node.js application can connect to Redis.
+    
+
+The `-d` option means detached mode. It allows the container to run in the background instead of occupying our terminal.
+
+### 14.3.6 Image, Container, and Volume — How are they related?
+
+We have now learned three important Docker concepts.
+
+|Concept|Purpose|In our project|
+|---|---|---|
+|Image|Blueprint for creating a container|`redis:7-alpine`|
+|Container|Environment where Redis runs|`task-scheduler-redis`|
+|Volume|Stores persistence data independently of the container's writable layer|`redis_data`|
+
+The image provides Redis software.
+
+The container runs Redis.
+
+The volume helps preserve Redis persistence files.
+
+These three concepts work together, but they serve different purposes.
+
+### 14.3.7 Why do we need Docker Compose?
+
+Now that we understand Docker images and containers, we can understand Docker Compose.
+
+Docker Compose allows us to define and run services using a configuration file.
 
 Our repository contains:
 
@@ -1224,6 +1386,10 @@ For example, a Compose file may define:
     
 - A named volume for persistent data.
     
+
+Instead of manually creating the Redis container and configuring its settings every time, Docker Compose lets us define the configuration once and reuse it.
+
+This makes our development environment more consistent and easier to start.
 
 ## 14.4 What is a Docker volume?
 
