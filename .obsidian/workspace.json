@@ -49,17 +49,14 @@
             "id": "5922c897584db9c6",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "split-diff-view",
               "state": {
-                "file": "Notes/Connections.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
+                "aFile": ".obsidian/community-plugins.json",
+                "bFile": ".obsidian/community-plugins.json",
+                "aRef": ""
               },
-              "icon": "lucide-file",
-              "title": "Connections"
+              "icon": "diff",
+              "title": "Diff: community-plugins.json  (Working Tree)"
             }
           },
           {
@@ -80,7 +77,7 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -256,11 +253,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "4d394c428a7daa44",
+  "active": "5922c897584db9c6",
   "lastOpenFiles": [
+    "Notes/Connections.md",
     "N.md",
     "Notes",
-    "Notes/Connections.md",
     "Notes/Things I covered.md",
     "Project Ques/Top 50 Questions.md",
     "Job Scheduler/Part 1. Distributed Job Scheduler.md",
