@@ -25,7 +25,10 @@
               "state": {
                 "file": "Job Scheduler/Part 1. Distributed Job Scheduler.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "Part 1. Distributed Job Scheduler"
@@ -39,24 +42,13 @@
               "state": {
                 "file": "Notes/Connections.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
               "title": "Connections"
-            }
-          },
-          {
-            "id": "5922c897584db9c6",
-            "type": "leaf",
-            "state": {
-              "type": "split-diff-view",
-              "state": {
-                "aFile": ".obsidian/community-plugins.json",
-                "bFile": ".obsidian/community-plugins.json",
-                "aRef": ""
-              },
-              "icon": "diff",
-              "title": "Diff: community-plugins.json  (Working Tree)"
             }
           },
           {
@@ -253,14 +245,14 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "5922c897584db9c6",
+  "active": "4d394c428a7daa44",
   "lastOpenFiles": [
+    "Job Scheduler/Part 1. Distributed Job Scheduler.md",
     "Notes/Connections.md",
     "N.md",
     "Notes",
     "Notes/Things I covered.md",
     "Project Ques/Top 50 Questions.md",
-    "Job Scheduler/Part 1. Distributed Job Scheduler.md",
     "Project Ques",
     "hide-sync-icon.css",
     "Distributed Job Scheduler — Complete Learning Notes.md",
