@@ -23,7 +23,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Part 1. Distributed Job Scheduler.md",
+                "file": "Job Scheduler/Part 1. Distributed Job Scheduler.md",
                 "mode": "source",
                 "source": false
               },
@@ -44,9 +44,43 @@
               "icon": "lucide-file",
               "title": "Untitled"
             }
+          },
+          {
+            "id": "5922c897584db9c6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Untitled.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Untitled"
+            }
+          },
+          {
+            "id": "4d394c428a7daa44",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Untitled.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Untitled"
+            }
           }
         ],
-        "currentTab": 2
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -108,8 +142,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "21754c60fa0a60c5",
@@ -223,10 +256,13 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "498a53552d5c943f",
+  "active": "4d394c428a7daa44",
   "lastOpenFiles": [
+    "Things I covered.md",
     "Untitled.md",
-    "Part 1. Distributed Job Scheduler.md",
+    "Project Ques/Top 50 Questions.md",
+    "Job Scheduler/Part 1. Distributed Job Scheduler.md",
+    "Project Ques",
     "hide-sync-icon.css",
     "Distributed Job Scheduler — Complete Learning Notes.md",
     "Welcome.md",
