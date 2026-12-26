@@ -1,158 +1,152 @@
-**
 
-For each question, I'll follow this format:
+now 1 question at a time. For each question, follow this format:
 
-1. Interview-ready answer – What you should say to the interviewer.
+1. Interview-ready answer – What I should say to the interviewer.
     
-2. Detailed explanation – Explain every concept from beginner level.
+2. Detailed explanation – Explain every concept from beginner level from scratch.
     
 3. Practical example – Relate it to your actual project.
     
 4. Possible follow-up questions – What the interviewer might ask next.
     
-5. Your turn – You'll answer, and I'll evaluate your response before moving forward.
+5. My turn – I'll answer, and you'll evaluate my response before moving forward in terms of quiz
+
+# **Top 50 SDE-1 project interview questions**
+
+## **Project 1: High-Concurrency Ticket Booking System**
+
+### 18 Questions
+
+Java · Spring Boot · PostgreSQL · Redis · Kafka
+
+#### **Project fundamentals and architecture**
+
+1. Explain your Ticket Booking System. What problem does it solve, and how does the entire system work?
+    
+2. Explain the architecture of your project. What are the different components, and how do they communicate?
+    
+3. Why did you choose Java 21 and Spring Boot for this project?
+    
+4. Explain the complete lifecycle of a ticket booking, from the moment a user requests a seat until the booking is confirmed.
+    
+5. What happens when two users try to book the same seat simultaneously?
     
 
-# Complete list of 50 SDE-1 project interview questions
+**Concurrency and database management**
 
-## Section 1: Ticket Booking System (Q1–Q20)
-
-Highest priority
-
-Architecture and backend fundamentals
-
-1. Explain your complete Ticket Booking System architecture. Walk me through what happens when a user books a seat.
+6. What is a race condition? How can it occur in your ticket booking system?
     
-2. Why did you choose Java 21, Spring Boot and PostgreSQL? Why not Node.js and MongoDB?
+7. What is optimistic locking? How did you implement it in your project?
     
-3. What are the major entities in your database? Explain their relationships and schema design.
+8. What is the difference between optimistic locking and pessimistic locking?
     
-4. Explain the complete booking lifecycle. What are the different booking and seat statuses?
+9. What is atomicity in database operations? How did you ensure atomic seat allocation?
     
-5. Why did you choose a modular monolith instead of microservices?
+10. What is a database transaction? Explain ACID properties with examples from your project.
     
-
-Concurrency and DBMS
-
-6. What is a race condition? Explain how two users could book the same seat simultaneously.
+11. What happens if a booking operation fails halfway through? How do you maintain consistent reservation state?
     
-7. What is optimistic locking? Explain how @Version works internally.
+12. How did you prevent duplicate seat allocation?
     
-8. What is the difference between optimistic and pessimistic locking? Why did you choose optimistic locking?
-    
-9. What happens when 100 users try booking the same seat simultaneously?
-    
-10. What are ACID properties? How does your application use database transactions?
-    
-11. Explain database isolation levels. What is the difference between READ COMMITTED, REPEATABLE READ and SERIALIZABLE?
-    
-12. How do you ensure that booking multiple seats is atomic?
-    
-13. What is a database deadlock? How can you prevent it?
-    
-14. What is idempotency? How would you prevent duplicate bookings if a user sends the same request multiple times?
-    
-15. What happens if your application crashes immediately after the database transaction commits?
+13. What is the difference between process-level concurrency and thread-level concurrency?
     
 
-Redis and Kafka
+**Redis and Kafka**
 
-16. Explain the cache-aside pattern. How have you implemented it using Redis?
+14. What is Redis, and why did you use it alongside PostgreSQL?
     
-17. What happens if Redis becomes unavailable? How do you prevent stale seat availability?
+15. Explain the cache-aside pattern. How did you implement it for seat availability?
     
-18. Why did you use Kafka instead of making synchronous payment and notification API calls?
+16. What is Apache Kafka, and why did you use it instead of performing payment and notification operations synchronously?
     
-19. Explain Kafka topics, partitions, offsets and consumer groups. How do they work in your application?
+17. What happens when a Kafka consumer fails to process a message? Explain retries and dead-letter queues.
     
-20. What happens if a Kafka consumer processes a message but crashes before committing its offset? How do you prevent duplicate payment processing?
-    
-
-## Section 2: Distributed Job Scheduler (Q21–Q32)
-
-High priority
-
-Architecture and Redis
-
-21. Explain the complete architecture of your Distributed Job Scheduler. How does a job move from enqueueing to execution?
-    
-22. Why did you use Redis instead of PostgreSQL or Kafka as the primary job storage mechanism?
-    
-23. Why did you use Redis Lists for active jobs and Sorted Sets for delayed jobs?
-    
-24. What is the difference between immediate jobs and delayed jobs? How do you promote delayed jobs into the active queue?
-    
-25. What are the time complexities of Redis LPUSH, RPOP, ZADD and ZRANGEBYSCORE?
+18. How would you handle duplicate Kafka messages to prevent duplicate payment processing?
     
 
-Concurrency and reliability
+## **Project 2: WordPopup – Instant Dictionary Chrome Extension**
 
-26. Why did you use Lua scripts in Redis? What does atomic execution mean?
-    
-27. What happens if a worker crashes after picking up a job but before completing it?
-    
-28. Explain your stuck-job recovery mechanism. How do you identify and requeue abandoned jobs?
-    
-29. What is at-least-once delivery? Why can a job execute more than once?
-    
-30. Explain exponential backoff with full jitter. Why is it better than retrying every fixed interval?
-    
-31. What is a Dead Letter Queue? When should a job be moved into it, and how would you replay it?
-    
-32. How do you control worker concurrency and prevent multiple workers from executing the same job simultaneously?
-    
+### 16 Questions
 
-## Section 3: WordPopup – Chrome Extension (Q33–Q40)
+TypeScript · React · WXT · Cloudflare Workers · D1
 
-High priority
+#### **Project fundamentals and architecture**
 
-Architecture and browser fundamentals
-
-33. Explain WordPopup's complete architecture. What happens when a user selects a word on a webpage?
+19. Explain your WordPopup project. What problem does it solve, and how does it work?
     
-34. What is Chrome Manifest V3? Explain content scripts, background service workers and popup pages.
+20. Explain the architecture of your Chrome extension. How do its frontend, backend API, and database interact?
     
-35. How do content scripts communicate with background service workers?
+21. How does a Chrome extension work? What are its different components?
     
-36. How do you capture selected text without interfering with the user's reading experience?
+22. How do you detect a selected word on a webpage and display its dictionary definition without interrupting the reading experience?
+    
+23. What is the difference between a Chrome extension and a normal web application?
+    
+24. Why did you use React and TypeScript for the frontend?
+    
+25. What is WXT, and why did you use it to develop your Chrome extension?
     
 
-API, database and performance
+#### **Backend, APIs and databases**
 
-37. Why did you choose Cloudflare Workers instead of a traditional Node.js backend?
+26. What are Cloudflare Workers? How are they different from traditional backend servers?
     
-38. What is Cloudflare D1? How is it different from Redis and PostgreSQL?
+27. What does serverless architecture mean? What are its advantages and limitations?
     
-39. How do database indexes improve dictionary lookup performance? What happens when an index is missing?
+28. What is Cloudflare D1? How is it different from a traditional relational database such as PostgreSQL?
     
-40. How did you implement client-side caching and browser storage? How would you handle stale cached dictionary results?
+29. How did you design your dictionary API? Explain the request and response flow.
     
-
-## Section 4: Cross-Project Engineering and System Design (Q41–Q50)
-
-Core engineering concepts
-
-41. What is the difference between concurrency and parallelism? Give examples from your projects.
+30. What are database indexes? How did indexed lookups improve dictionary search performance?
     
-42. What is a distributed system? What challenges arise when multiple application instances share Redis, PostgreSQL or Kafka?
+31. What is client-side caching? How did you implement caching in your extension?
     
-43. Explain synchronous versus asynchronous communication. When would you use REST APIs, Kafka or Redis?
+32. What is browser storage? How is it different from local storage in a normal web application?
     
-44. What is eventual consistency? Explain using your booking and payment workflows.
+33. How did you implement saved words and user preferences? How would you ensure they persist across browser restarts?
     
-45. What is the difference between authentication and authorization? Explain JWT authentication.
+34. What would happen if the dictionary API became unavailable? How would you handle failures and improve the user experience?
     
 
-Scalability, testing and practical engineering
+## **Project 3: Distributed Job Scheduler**
 
-46. How would you implement rate limiting for your APIs? Explain token bucket and sliding window algorithms.
+### 16 Questions
+
+Node.js · TypeScript · Redis · Lua Scripts · Docker
+
+#### **Project fundamentals and architecture**
+
+35. Explain your Distributed Job Scheduler. What problem does it solve?
     
-47. How would you implement logging, monitoring, health checks and distributed tracing across these projects?
+36. What is a job scheduler? How is it different from a normal task execution system?
     
-48. How do you test concurrency and failure scenarios? Explain JUnit, Mockito, Testcontainers and load testing.
+37. Explain the architecture of your distributed job scheduler. How do producers, Redis queues, and workers interact?
     
-49. If you had to handle 1 million users, what would you change in each project's architecture?
+38. What is asynchronous job execution? Why is it useful?
     
-50. What was your biggest technical challenge across these projects? What trade-offs did you make, and what would you improve if you rebuilt them?
+39. How did you implement delayed and priority-based job scheduling?
+    
+40. What is a distributed system? Why is your job scheduler considered distributed?
+    
+41. What happens when multiple workers try to process jobs from the same Redis queue simultaneously?
     
 
+#### **Redis, concurrency and fault tolerance**
+
+42. What is Redis, and why did you use it as a job queue instead of a traditional relational database?
+    
+43. What are Redis data structures? Which ones are useful for implementing a job queue?
+    
+44. What are Redis Lua scripts? Why did you use them for atomic job claiming?
+    
+45. What is a distributed lock? Why is it required in a distributed job scheduler?
+    
+46. What happens if a worker crashes after claiming a job but before completing it? How does crash recovery work?
+    
+47. What is exponential backoff? Why is it useful when retrying failed jobs?
+    
+48. What is a dead-letter queue? When should a job be moved into it?
+    
+49. How would you prevent the same job from being executed simultaneously by multiple workers?
+    
+50. What is the difference between at-most-once, at-least-once, and exactly-once processing? Which delivery guarantee would you aim for in your scheduler?
